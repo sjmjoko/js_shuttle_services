@@ -1,0 +1,15 @@
+.DS_Store
+.claude/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.tfstate
+*.tfstate.backup
+*.tfplan
+terraform/.terraform/
+terraform/packages/
+.terraform.lock.hcl
+frontend/dist/
+.vite/

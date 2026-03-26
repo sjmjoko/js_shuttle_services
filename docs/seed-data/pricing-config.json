@@ -1,0 +1,18 @@
+{
+  "flagfall": 150.0,
+  "perKmRate": 18.0,
+  "dwellPerHourRate": 120.0,
+  "vehicleMultipliers": {
+    "sedan": 1.0,
+    "minivan": 1.2,
+    "minibus": 1.5
+  },
+  "peakSurcharge": 50.0,
+  "afterHoursSurcharge": 100.0,
+  "airportFee": 80.0,
+  "childSeatFee": 50.0,
+  "guideFeePerHour": 200.0,
+  "multiStopDiscount": 15.0,
+  "roundTripDiscountPct": 10.0,
+  "minimumPrice": 250.0
+}
