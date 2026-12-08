@@ -1,0 +1,8 @@
+# Check out text files with Unix line endings on every machine, including Windows.
+# Lambda zips are built from these files; CRLF on a Windows clone changes every
+# zip hash and makes Terraform redeploy functions whose code has not changed.
+* text=auto eol=lf
+
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf

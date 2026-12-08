@@ -17,6 +17,34 @@ resource "aws_s3_bucket_public_access_block" "spa" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_versioning" "spa" {
+  bucket = aws_s3_bucket.spa.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+# Each deploy overwrites the SPA files; old versions stay for 90 days.
+resource "aws_s3_bucket_lifecycle_configuration" "spa" {
+  bucket = aws_s3_bucket.spa.id
+
+  rule {
+    id     = "expire-noncurrent-versions"
+    status = "Enabled"
+
+    filter {
+      prefix = ""
+    }
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+  }
+
+  depends_on = [aws_s3_bucket_versioning.spa]
+}
+
 resource "aws_s3_bucket_website_configuration" "spa" {
   bucket = aws_s3_bucket.spa.id
 
